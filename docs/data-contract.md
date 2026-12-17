@@ -1,0 +1,101 @@
+# Data Contract — Olist Order Items
+
+## 1. Overview
+
+- Project: Data Ingestion Platform
+- Target release: v1.0.0 — Python Core
+- Contract version: 1.0
+- Status: Draft
+
+## 2. Purpose
+
+TODO: Describe the purpose of the data contract.
+
+## 3. Data Source
+
+- Dataset: Olist Brazilian E-Commerce
+- File: olist_order_items_dataset.csv
+- Format: CSV
+- Encoding: UTF-8
+- Delimiter: Coma(,)
+
+## 4. Data Schema
+
+| Field | Data type | Required | Constraints |
+| --- | --- | --- | --- |
+| order_id | string | YES | Non-empty (trimmed, no whitespace-only strings) |
+| order_item_id | integer | YES | x > 0 |
+| product_id | string | YES | No empty (trimmed, no whitespace-only strings) |
+| seller_id | string | YES | No empty (trimmed, no whitespace-only strings) |
+| shipping_limit_date | datetime | YES | Valid date (e,g., DD/MM/YYYY hh:mm:ss) |
+| price | decimal | YES | x > 0 |
+| freight_value | decimal | YES | x >= 0 |
+
+## 5. Business Key
+
+The composite Key (order_id, order_item_id) uniquely identifies each order item line within each order.
+
+## 6. File Validation Rules
+
+| ID | Scenario | Expected behavior |
+| --- | --- | --- |
+| FV-001 | File not found | TODO |
+| FV-002 | Empty file | TODO |
+| FV-003 | Missing required headers | TODO |
+| FV-004 | Additional headers | TODO |
+| FV-005 | Headers in different order | TODO |
+| FV-006 | Duplicate headers | TODO |
+| FV-007 | Invalid encoding | TODO |
+| FV-008 | File without data rows | TODO |
+
+## 7. Record Validation Rules
+
+| ID | Field | Rule | Expected behavior |
+| --- | --- | --- | --- |
+| RV-001 | order_id | TODO | TODO |
+| RV-002 | order_item_id | TODO | TODO |
+| RV-003 | product_id | TODO | TODO |
+| RV-004 | seller_id | TODO | TODO |
+| RV-005 | shipping_limit_date | TODO | TODO |
+| RV-006 | price | TODO | TODO |
+| RV-007 | freight_value | TODO | TODO |
+
+## 8. Duplicate Handling
+
+### Exact duplicates
+
+TODO: Define the expected behavior.
+
+### Conflicting duplicates
+
+TODO: Define the expected behavior.
+
+## 9. Error Handling
+
+TODO: Define fatal errors and record-level errors.
+
+TODO: Define how multiple errors in a single record are reported.
+
+## 10. Ingestion Summary
+
+TODO: Define the output fields and consistency rules.
+
+## 11. Acceptance Criteria
+
+- [ ] Required headers are defined.
+- [ ] Data types and constraints are defined.
+- [ ] Business key is defined.
+- [ ] File validation rules are defined.
+- [ ] Record validation rules are defined.
+- [ ] Duplicate handling is defined.
+- [ ] Error handling is defined.
+- [ ] Ingestion summary is defined.
+- [ ] Expected results for sample files are documented.
+
+## 12. Out of Scope
+
+- Database persistence.
+- REST APIs.
+- Background jobs.
+- Cloud infrastructure.
+- Cross-file referential integrity.
