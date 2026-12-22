@@ -141,7 +141,96 @@ Error messages must be clear, descriptive, and associated with a stable error co
 
 ## 10. Ingestion Summary
 
-TODO: Define the output fields and consistency rules.
+The system must generate an ingestion summary for each ingestion attempt.
+
+The summary must provide sufficient information to evaluate the processing outcome, data quality, record classification, and reported errors.
+
+### 10.1. Summary Fields
+
+| Field | Data type | Nullable | Description |
+| --- | --- | --- | --- |
+| ingestion_batch_id | UUID | Yes | Unique identifier of the ingestion batch. Null if the input file fails initial validation. |
+| file_name | String | No | Name of the input file. |
+| status | String | No | Final status of the ingestion attempt. |
+| is_partial | Boolean | No | Indicates whether the summary contains partial processing results. |
+| total_records | Integer | No | Total number of records read, excluding headers. |
+| valid_records | Integer | No | Number of records classified as valid. Provisional when is_partial is true. |
+| invalid_records | Integer | No | Number of records rejected due to validation errors. |
+| exact_duplicate_records | Integer | No | Number of records excluded due to exact duplication. |
+| conflicting_duplicate_records | Integer | No | Number of individually valid records quarantined due to conflicting values. |
+| validation_error_count | Integer | No | Total number of reported record-level validation errors. |
+| fatal_error_count | Integer | No | Total number of reported fatal errors. |
+| started_at | Datetime | No | Timestamp indicating when the ingestion attempt started. |
+| finished_at | Datetime | No | Timestamp indicating when the ingestion attempt ended. |
+
+### 10.2. Ingestion Status
+
+The ingestion status must be one of the following:
+
+- **COMPLETED:** Processing was completed successfully, and all records were accepted.
+- **COMPLETED_WITH_ISSUES:** Processing was completed, but one or more records were rejected or quarantined.
+- **FAILED:** A fatal error prevented the ingestion process from starting or completing.
+
+An ingestion process containing only invalid records must be classified as COMPLETED_WITH_ISSUES, provided that no fatal error occurred.
+
+### 10.3. Consistency Rules
+
+The following rules must apply to all ingestion summaries:
+
+- All counters must be non-negative integers.
+- Validation errors, fatal errors, and duplicate records must be counted separately.
+- Duplicate records must not increase the validation error count.
+- A record containing multiple validation errors must be counted as a single invalid record.
+- Each detected validation error must increase the validation error count independently.
+- The finished_at timestamp must be greater than or equal to the started_at timestamp.
+
+For completed ingestion processes, the following additional rules must apply:
+
+- Each record must belong to exactly one final classification.
+- Exact and conflicting duplicate records must not be counted as accepted records.
+- The total number of records must equal the sum of valid, invalid, exact duplicate, and conflicting duplicate records.
+- The is_partial field must be false.
+- The fatal_error_count must be zero.
+
+### 10.4. Audit and Traceability
+
+The system must retain accepted, invalid, exact duplicate, and conflicting duplicate records in the ingestion result.
+
+Invalid and duplicate records must remain available for inspection without being included in the accepted dataset.
+
+The system must preserve the original record values for auditing and diagnostic purposes.
+
+Persistent audit storage is outside the scope of Python Core v1.0.0.
+
+### 10.5. Failed Ingestion
+
+When a fatal error occurs, the system must report the ingestion status as FAILED and provide the corresponding error details.
+
+The fatal_error_count must be greater than zero.
+
+If a fatal error occurs before record processing begins, all record counters must remain zero, and is_partial must be false.
+
+If a fatal error occurs after record processing begins, the system must preserve the available partial counters for diagnostic purposes.
+
+When partial processing results are available, is_partial must be set to true.
+
+Partial counters and record classifications must not be considered final.
+
+Partially processed records must not be returned as finalized accepted records.
+
+### 10.6. Batch Identification
+
+The system must generate an ingestion batch ID only after the input file passes the initial file validation rules.
+
+If the input file fails initial validation:
+
+- The ingestion_batch_id must be null.
+- The ingestion status must be FAILED.
+- The corresponding fatal error must be reported.
+
+If a fatal error occurs after the ingestion batch ID has been generated, the system must preserve the assigned identifier.
+
+Each ingestion batch ID must be unique.
 
 ## 11. Acceptance Criteria
 
