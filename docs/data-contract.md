@@ -52,13 +52,13 @@ The composite Key (order_id, order_item_id) uniquely identifies each order item 
 
 | ID | Field | Rule | Expected behavior |
 | --- | --- | --- | --- |
-| RV-001 | order_id | TODO | TODO |
-| RV-002 | order_item_id | TODO | TODO |
-| RV-003 | product_id | TODO | TODO |
-| RV-004 | seller_id | TODO | TODO |
-| RV-005 | shipping_limit_date | TODO | TODO |
-| RV-006 | price | TODO | TODO |
-| RV-007 | freight_value | TODO | TODO |
+| RV-001 | order_id | Must be a non-empty, no whitespace-only strings | Reject the record and report a validation error. |
+| RV-002 | order_item_id | Must be a non-empty positive integer. | Reject the record and report a validation error. |
+| RV-003 | product_id | Must be a non-empty, no whitespace-only strings | Reject the record and report a validation error. |
+| RV-004 | seller_id | Must be a non-empty, no whitespace-only strings | Reject the record and report a validation error. |
+| RV-005 | shipping_limit_date | Must be DD/MM/YYYY hh:mm:ss format | Reject the record and report a validation error. |
+| RV-006 | price | Must be a valid finite decimal greater than zero. | Reject the record and report a validation error if the rule is violated. |
+| RV-007 | freight_value | Must be a valid finite decimal greater than zero. | Reject the record and report a validation error if the rule is violated. |
 
 ## 8. Duplicate Handling
 
