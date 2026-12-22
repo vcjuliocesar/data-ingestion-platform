@@ -9,7 +9,7 @@
 
 ## 2. Purpose
 
-TODO: Describe the purpose of the data contract.
+TODO: It's an explicit, versioned agreement between data products".
 
 ## 3. Data Source
 
@@ -39,14 +39,14 @@ The composite Key (order_id, order_item_id) uniquely identifies each order item 
 
 | ID | Scenario | Expected behavior |
 | --- | --- | --- |
-| FV-001 | File not found | TODO |
-| FV-002 | Empty file | TODO |
-| FV-003 | Missing required headers | TODO |
-| FV-004 | Additional headers | TODO |
-| FV-005 | Headers in different order | TODO |
-| FV-006 | Duplicate headers | TODO |
-| FV-007 | Invalid encoding | TODO |
-| FV-008 | File without data rows | TODO |
+| FV-001 | File not found | The system rejected the file. |
+| FV-002 | Empty file | The system rejected the file due to an invalid format. |
+| FV-003 | Missing required headers | The system rejected the file due to an invalid format. |
+| FV-004 | Additional headers | The system accepts the file but ignores additional headers. |
+| FV-005 | Headers in different order | The system accepts the file |
+| FV-006 | Duplicate headers | The system rejected the file due to an invalid format. |
+| FV-007 | Invalid encoding | The system rejected the file due to an invalid format. |
+| FV-008 | File without data rows | The system rejected the file due to an invalid format. |
 
 ## 7. Record Validation Rules
 
