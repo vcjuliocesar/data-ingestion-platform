@@ -74,7 +74,19 @@ The system must continue processing the remaining records.
 
 ### Conflicting duplicates
 
-TODO: Define the expected behavior.
+A conflicting duplicate occurs when two or more valid records share the same business key but contain different normalized values in one or more fields.
+
+The system must retain all records associated with the conflicting business key for auditing and traceability purposes.
+
+All records associated with the conflicting business key must be marked as conflicting duplicates and excluded from the accepted records.
+
+The system must not automatically overwrite, merge, or delete conflicting records.
+
+The system must report the conflict, including the business key and the fields containing different values.
+
+The system must continue processing the remaining records.
+
+Conflict resolution is outside the scope of Python Core v1.0.0.
 
 ## 9. Error Handling
 
