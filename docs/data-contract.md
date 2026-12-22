@@ -64,7 +64,13 @@ The composite Key (order_id, order_item_id) uniquely identifies each order item 
 
 ### Exact duplicates
 
-TODO: Define the expected behavior.
+An exact duplicate is a record that shares the same business key and identical field values with another record.
+
+The system must not delete or discard duplicate records. Instead, it must retain them and mark them as duplicates for auditing and traceability purposes.
+
+Duplicate records must be excluded from the accepted records and associated with the original record.
+
+The system must continue processing the remaining records.
 
 ### Conflicting duplicates
 
