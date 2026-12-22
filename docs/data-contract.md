@@ -90,9 +90,54 @@ Conflict resolution is outside the scope of Python Core v1.0.0.
 
 ## 9. Error Handling
 
-TODO: Define fatal errors and record-level errors.
+### 9.1. Fatal Errors
 
-TODO: Define how multiple errors in a single record are reported.
+Fatal errors are errors that prevent the system from completing the ingestion process reliably.
+
+TODO: Define the expected behavior when a fatal error occurs.
+
+### 9.2. Record-Level Errors
+
+Record-level errors are errors that affect individual records.
+
+TODO: Define how invalid records must be handled.
+
+TODO: Define whether the system must continue processing the remaining records.
+
+### 9.3. Error Structure
+
+Each reported error must contain sufficient information to identify and understand the issue.
+
+| Field | Data type | Description |
+| --- | --- | --- |
+| error_code | | |
+| rule_id | | |
+| row_number | | |
+| field | | |
+| value | | |
+| message | | |
+
+### 9.4. Multiple Errors
+
+TODO: Define how multiple validation errors within the same record must be reported.
+
+TODO: Define how invalid records and individual errors must be counted.
+
+### 9.5. Error Messages
+
+Error messages must be clear, descriptive, and associated with a stable error code.
+
+| Error code | Message template |
+| --- | --- |
+| FILE_NOT_FOUND | |
+| EMPTY_FILE | |
+| MISSING_HEADERS | |
+| REQUIRED_FIELD | |
+| INVALID_DATA_TYPE | |
+| INVALID_DATE | |
+| INVALID_VALUE | |
+| EXACT_DUPLICATE | |
+| CONFLICTING_DUPLICATE | |
 
 ## 10. Ingestion Summary
 
